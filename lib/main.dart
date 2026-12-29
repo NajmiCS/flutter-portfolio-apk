@@ -245,6 +245,7 @@ class ProfileMainScreen extends StatelessWidget {
       builder: (context, constraints) {
         final isWide = constraints.maxWidth >= 700;
         final horizontalPadding = isWide ? 32.0 : 16.0;
+        final avatarSize = isWide ? 88.0 : 72.0;
 
         return SingleChildScrollView(
           padding: EdgeInsets.symmetric(
@@ -264,15 +265,27 @@ class ProfileMainScreen extends StatelessWidget {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            CircleAvatar(
-                              radius: isWide ? 44 : 36,
-                              backgroundColor: colorScheme.primary,
-                              child: Text(
-                                _initials(fullName),
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: isWide ? 28 : 22,
+                            ClipOval(
+                              child: SizedBox(
+                                width: avatarSize,
+                                height: avatarSize,
+                                child: Image.asset(
+                                  'ppr.jpeg',
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return Container(
+                                      color: colorScheme.primary,
+                                      alignment: Alignment.center,
+                                      child: Text(
+                                        _initials(fullName),
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: isWide ? 28 : 22,
+                                        ),
+                                      ),
+                                    );
+                                  },
                                 ),
                               ),
                             ),
